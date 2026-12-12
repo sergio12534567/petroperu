@@ -1,0 +1,163 @@
+/* Estilos estrictos para Wireframes UX - Escala de grises (Lo-Fi) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #f4f4f4;
+  color: #222222;
+  line-height: 1.5;
+  padding: 20px;
+}
+
+.wf-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 2px solid #333333;
+  padding: 20px;
+}
+
+.wf-banner-nota {
+  background: #e0e0e0;
+  border: 1px dashed #555;
+  padding: 10px;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wf-header {
+  border: 2px solid #333;
+  background: #dcdcdc;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.wf-logo-box {
+  border: 2px solid #333;
+  padding: 8px 16px;
+  font-weight: bold;
+  background: #ffffff;
+}
+
+.wf-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.wf-box {
+  border: 1px solid #666;
+  background: #fafafa;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.wf-box-dashed {
+  border: 2px dashed #777;
+  background: #f0f0f0;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.wf-title {
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #999;
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.wf-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.wf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.wf-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #444;
+  background: #ffffff;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+.wf-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 2px solid #222;
+  background: #d0d0d0;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.wf-btn-outline {
+  background: #ffffff;
+  border: 1px solid #444;
+}
+
+.wf-placeholder-img {
+  width: 100%;
+  height: 180px;
+  border: 1px solid #555;
+  background: repeating-linear-gradient(
+    45deg,
+    #e8e8e8,
+    #e8e8e8 10px,
+    #dcdcdc 10px,
+    #dcdcdc 20px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  color: #444;
+}
+
+.wf-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.wf-table th, .wf-table td {
+  border: 1px solid #666;
+  padding: 8px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.wf-table th {
+  background: #dcdcdc;
+}
+
+@media (max-width: 768px) {
+  .wf-grid-2, .wf-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .wf-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe UX 01 - Conductor Particular | PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="../css/wireframes.css">
+</head>
+<body>
+  <div class="wf-container">
+    <div class="wf-banner-nota">
+      <span><strong>BOCETO UX #1 (BAJA FIDELIDAD):</strong> Segmento Conductores Particulares</span>
+      <div>
+        <a href="../index.html" class="wf-btn wf-btn-outline">[Volver al Índice]</a>
+        <a href="wireframe-transportista.html" class="wf-btn">[Siguiente Boceto &rarr;]</a>
+      </div>
+    </div>
+
+    <!-- Encabezado y Perfil de Usuario -->
+    <header class="wf-header">
+      <div class="wf-logo-box">[LOGO: PETROPERÚ CONECTA]</div>
+      <nav class="wf-nav">
+        <span class="wf-btn">[Conductores]</span>
+        <span class="wf-btn wf-btn-outline">[Transportistas]</span>
+        <span class="wf-btn wf-btn-outline">[Empresas]</span>
+      </nav>
+      <div class="wf-box" style="margin-bottom:0; padding:8px;">
+        [Icono Usuario] Perfil: Carlos M. | Vehículo Activo
+      </div>
+    </header>
+
+    <div class="wf-grid-2">
+      <!-- Bloque 1: Selección de Vehículo -->
+      <section class="wf-box">
+        <div class="wf-title">1. Selección / Registro de Vehículo</div>
+        <label>Vehículo guardado:</label>
+        <select class="wf-input">
+          <option>[Dropdown: Seleccionar modelo guardado]</option>
+        </select>
+        <div class="wf-grid-2">
+          <div>
+            <label>Marca / Año:</label>
+            <input type="text" class="wf-input" placeholder="[Campo texto]">
+          </div>
+          <div>
+            <label>Tipo Motor:</label>
+            <input type="text" class="wf-input" placeholder="[Gasolina / Diésel]">
+          </div>
+        </div>
+        <button class="wf-btn">[+ Guardar Vehículo]</button>
+      </section>
+
+      <!-- Bloque 2: Asistente Inteligente -->
+      <section class="wf-box-dashed">
+        <div class="wf-title">2. Asistente Inteligente (Simulación IA)</div>
+        <p>[Icono Bot] Mensaje: "Según las especificaciones de su motor, sugerimos combustible X por mayor octanaje y limpieza de inyectores."</p>
+        <br>
+        <div style="display:flex; gap:10px;">
+          <button class="wf-btn">[&#10003; Aceptar Sugerencia]</button>
+          <button class="wf-btn wf-btn-outline">[&#10005; Rechazar / Elegir otro]</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bloque 3: Consulta de Combustibles y Precios -->
+    <section class="wf-box">
+      <div class="wf-title">3. Catálogo de Combustibles y Comparativa de Precios</div>
+      <div class="wf-grid-3">
+        <div class="wf-box">
+          <strong>[Gasohol Regular]</strong>
+          <p>Precio ref: S/ XX.XX / gal</p>
+          <p>Características técnicas...</p>
+          <button class="wf-btn wf-btn-outline">[Seleccionar]</button>
+        </div>
+        <div class="wf-box">
+          <strong>[Gasohol Premium]</strong>
+          <p>Precio ref: S/ XX.XX / gal</p>
+          <p>Características técnicas...</p>
+          <button class="wf-btn wf-btn-outline">[Seleccionar]</button>
+        </div>
+        <div class="wf-box">
+          <strong>[Diésel DB5 S-50]</strong>
+          <p>Precio ref: S/ XX.XX / gal</p>
+          <p>Características técnicas...</p>
+          <button class="wf-btn wf-btn-outline">[Seleccionar]</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque 4: Búsqueda de Estaciones Cercanas -->
+    <section class="wf-box">
+      <div class="wf-title">4. Búsqueda de Estaciones Cercanas</div>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <input type="text" class="wf-input" style="margin:0;" placeholder="[Ingresar distrito o ubicación actual]">
+        <button class="wf-btn">[Buscar Estaciones]</button>
+      </div>
+      <div class="wf-grid-2">
+        <div class="wf-placeholder-img">[ESPACIO PARA MAPA ESQUEMÁTICO DE ESTACIONES]</div>
+        <div>
+          <div class="wf-box">[Estación A - 1.2 km] Precio: S/ XX.XX | Estado: Abierto</div>
+          <div class="wf-box">[Estación B - 2.5 km] Precio: S/ XX.XX | Estado: Abierto</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

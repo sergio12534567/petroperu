@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe UX 02 - Transportistas | PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="../css/wireframes.css">
+</head>
+<body>
+  <div class="wf-container">
+    <div class="wf-banner-nota">
+      <span><strong>BOCETO UX #2 (BAJA FIDELIDAD):</strong> Segmento Transportistas y Carga Pesada</span>
+      <div>
+        <a href="wireframe-conductor.html" class="wf-btn wf-btn-outline">[&larr; Anterior]</a>
+        <a href="../index.html" class="wf-btn wf-btn-outline">[Índice]</a>
+        <a href="wireframe-empresa.html" class="wf-btn">[Siguiente Boceto &rarr;]</a>
+      </div>
+    </div>
+
+    <header class="wf-header">
+      <div class="wf-logo-box">[LOGO: PETROPERÚ CONECTA - FLOTAS]</div>
+      <nav class="wf-nav">
+        <span class="wf-btn wf-btn-outline">[Conductores]</span>
+        <span class="wf-btn">[Transportistas]</span>
+        <span class="wf-btn wf-btn-outline">[Empresas]</span>
+      </nav>
+      <div class="wf-box" style="margin-bottom:0; padding:8px;">
+        [Icono Camión] Unidad: Tracto T-402
+      </div>
+    </header>
+
+    <!-- Bloque 1: Planificador de Origen y Destino -->
+    <section class="wf-box">
+      <div class="wf-title">1. Planificación de Ruta (Origen y Destino)</div>
+      <div class="wf-grid-3">
+        <div>
+          <label>Punto de Origen:</label>
+          <input type="text" class="wf-input" placeholder="[Ciudad / Terminal Origen]">
+        </div>
+        <div>
+          <label>Punto de Destino:</label>
+          <input type="text" class="wf-input" placeholder="[Ciudad / Terminal Destino]">
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px; padding-bottom:10px;">
+          <button class="wf-btn">[Trazar Ruta]</button>
+          <button class="wf-btn wf-btn-outline">[Guardar Ruta]</button>
+        </div>
+      </div>
+      <div>
+        <small>Rutas Frecuentes Guardadas: [Lima - Trujillo] | [Arequipa - Matarani] | [Piura - Talara]</small>
+      </div>
+    </section>
+
+    <div class="wf-grid-2">
+      <!-- Bloque 2: Mapa de Ruta -->
+      <section class="wf-box">
+        <div class="wf-title">2. Visualización de Ruta en Mapa</div>
+        <div class="wf-placeholder-img" style="height:240px;">
+          [REPRESENTACIÓN VECTORIAL DE RUTA]<br>
+          [Origen] -------- (Parada 1) -------- (Parada 2) -------- [Destino]
+        </div>
+      </section>
+
+      <!-- Bloque 3: Recomendador Inteligente -->
+      <section class="wf-box-dashed">
+        <div class="wf-title">3. Recomendador Inteligente de Paradas (IA Simulada)</div>
+        <p>[Icono IA] <strong>Sugerencia Óptima en Ruta:</strong></p>
+        <p>Estación de Servicio Km 240: Cuenta con stock alto de Diésel DB5 S-50, patio amplio para semirremolques y menor tarifa en el tramo.</p>
+        <br>
+        <button class="wf-btn">[Aplicar Parada Sugerida]</button>
+        <button class="wf-btn wf-btn-outline">[Modificar Ruta / Ignorar]</button>
+      </section>
+    </div>
+
+    <!-- Bloque 4: Disponibilidad de Combustible en Estaciones de la Ruta -->
+    <section class="wf-box">
+      <div class="wf-title">4. Estaciones en Corredor Logístico y Disponibilidad de Stock</div>
+      <table class="wf-table">
+        <thead>
+          <tr>
+            <th>Estación de Ruta</th>
+            <th>Km</th>
+            <th>Combustible Pesado</th>
+            <th>Disponibilidad</th>
+            <th>Precio Galón</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[Estación Norte Km 180]</td>
+            <td>180</td>
+            <td>Diésel DB5 S-50</td>
+            <td>[Stock Alto]</td>
+            <td>S/ XX.XX</td>
+            <td><button class="wf-btn wf-btn-outline">[Seleccionar]</button></td>
+          </tr>
+          <tr>
+            <td>[Estación Centro Km 310]</td>
+            <td>310</td>
+            <td>Diésel DB5 S-50</td>
+            <td>[Stock Limitado]</td>
+            <td>S/ XX.XX</td>
+            <td><button class="wf-btn wf-btn-outline">[Seleccionar]</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

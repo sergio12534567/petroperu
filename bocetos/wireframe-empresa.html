@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe UX 03 - Empresas y Operadores | PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="../css/wireframes.css">
+</head>
+<body>
+  <div class="wf-container">
+    <div class="wf-banner-nota">
+      <span><strong>BOCETO UX #3 (BAJA FIDELIDAD):</strong> Segmento Empresas y Operadores Logísticos</span>
+      <div>
+        <a href="wireframe-transportista.html" class="wf-btn wf-btn-outline">[&larr; Anterior]</a>
+        <a href="../index.html" class="wf-btn">[Volver al Índice]</a>
+      </div>
+    </div>
+
+    <header class="wf-header">
+      <div class="wf-logo-box">[LOGO: PETROPERÚ CONECTA - B2B]</div>
+      <nav class="wf-nav">
+        <span class="wf-btn wf-btn-outline">[Conductores]</span>
+        <span class="wf-btn wf-btn-outline">[Transportistas]</span>
+        <span class="wf-btn">[Empresas]</span>
+      </nav>
+      <div class="wf-box" style="margin-bottom:0; padding:8px;">
+        [Icono Edificio] RUC: 20XXXXXXXXX | Cuenta Corporativa
+      </div>
+    </header>
+
+    <!-- Bloque 1: KPIs Panel de Solicitudes -->
+    <section class="wf-grid-3">
+      <div class="wf-box" style="text-align:center;">
+        <strong>[PEDIDOS PENDIENTES]</strong>
+        <h2>02</h2>
+      </div>
+      <div class="wf-box" style="text-align:center;">
+        <strong>[PEDIDOS APROBADOS]</strong>
+        <h2>05</h2>
+      </div>
+      <div class="wf-box" style="text-align:center;">
+        <strong>[PEDIDOS ENTREGADOS]</strong>
+        <h2>18</h2>
+      </div>
+    </section>
+
+    <div class="wf-grid-2">
+      <!-- Bloque 2: Formulario de Abastecimiento y Carga de Documentos -->
+      <section class="wf-box">
+        <div class="wf-title">1. Formulario de Solicitud de Abastecimiento Mayorista</div>
+        <label>Producto / Combustible:</label>
+        <select class="wf-input"><option>[Seleccionar Combustible Industrial]</option></select>
+        
+        <div class="wf-grid-2">
+          <div>
+            <label>Volumen (Galones):</label>
+            <input type="number" class="wf-input" placeholder="[Ej. 5000]">
+          </div>
+          <div>
+            <label>Condición Comercial:</label>
+            <select class="wf-input"><option>[Crédito 30 días / Contado]</option></select>
+          </div>
+        </div>
+
+        <label>Carga de Documentos Obligatorios:</label>
+        <div class="wf-box" style="background:#eee;">
+          [Checkbox] Registro OSINERGMIN (DGH)<br>
+          [Checkbox] Orden de Compra Firmada<br>
+          [Botón: Adjuntar Archivos PDF]
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="wf-btn wf-btn-outline">[Calcular Cotización]</button>
+          <button class="wf-btn">[Enviar Solicitud]</button>
+        </div>
+      </section>
+
+      <!-- Bloque 3: Asistente Inteligente de Revisión Documental -->
+      <section class="wf-box-dashed">
+        <div class="wf-title">2. Asistente IA de Auditoría Documental (Simulado)</div>
+        <p>[Icono Lupa/Bot] <strong>Revisión previa al envío:</strong></p>
+        <ul style="margin-left:20px; margin-top:8px;">
+          <li>[Estado] Volumen cumple mínimo mayorista.</li>
+          <li>[Alerta] Falta adjuntar certificado DGH vigente.</li>
+          <li>[Sugerencia] Verificar dirección de descarga en planta.</li>
+        </ul>
+        <br>
+        <button class="wf-btn">[Ejecutar Revisión IA]</button>
+      </section>
+    </div>
+
+    <!-- Bloque 4: Tabla de Cotizaciones y Seguimiento -->
+    <section class="wf-box">
+      <div class="wf-title">3. Panel de Seguimiento de Pedidos y Cotizaciones</div>
+      <table class="wf-table">
+        <thead>
+          <tr>
+            <th>ID Pedido</th>
+            <th>Producto</th>
+            <th>Volumen</th>
+            <th>Monto Cotizado</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#SOL-801</td>
+            <td>Diésel B5 S-50</td>
+            <td>8,000 gal</td>
+            <td>S/ XXX,XXX.00</td>
+            <td>[PENDIENTE]</td>
+          </tr>
+          <tr>
+            <td>#SOL-799</td>
+            <td>Gasohol Premium</td>
+            <td>4,500 gal</td>
+            <td>S/ XX,XXX.00</td>
+            <td>[APROBADO]</td>
+          </tr>
+          <tr>
+            <td>#SOL-795</td>
+            <td>Residual 6</td>
+            <td>12,000 gal</td>
+            <td>S/ XXX,XXX.00</td>
+            <td>[ENTREGADO]</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
