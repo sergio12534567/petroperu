@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PETROPERÚ Conecta | Plataforma Digital de Comercialización y Abastecimiento</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-disclaimer">
+    PROTOTIPO ACADÉMICO HCI — Datos ficticios con fines de demostración. Las funciones de IA son simulaciones transparentes.
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <span>PETROPERÚ</span>
+        <span class="brand-badge">Conecta</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="conductor.html" class="nav-link">Conductores</a>
+        <a href="transportista.html" class="nav-link">Transportistas</a>
+        <a href="empresa.html" class="nav-link">Empresas B2B</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- Hero Institucional -->
+    <section class="card" style="background: linear-gradient(135deg, #0B2545 0%, #13315C 100%); color: #FFFFFF; margin-bottom: 2rem; border: none;">
+      <div style="max-width: 780px;">
+        <span class="badge" style="background-color: #F26419; color: #FFFFFF; margin-bottom: 0.8rem;">EXPERIENCIA DIGITAL CENTRADA EN EL USUARIO</span>
+        <h1 style="font-size: 2.1rem; line-height: 1.2; margin-bottom: 0.8rem;">Abastecimiento inteligente y transparente para cada kilómetro del Perú</h1>
+        <p style="color: #CBD5E1; font-size: 1.05rem; margin-bottom: 1.5rem;">
+          Selecciona tu perfil operativo para acceder a herramientas personalizadas de consulta de precios, planificación logística en ruta y gestión mayorista asistida por inteligencia artificial.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#perfiles" class="btn btn-accent">Explorar Perfiles de Usuario</a>
+          <a href="#entregable-bocetos" class="btn" style="background-color: rgba(255,255,255,0.12); color: #FFFFFF;">Ver Bocetos UX (Wireframes)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector de los 3 Segmentos de Usuario -->
+    <div id="perfiles" class="page-header">
+      <h2>1. Aplicativo Web Final (Alta Fidelidad)</h2>
+      <p>Interfaces diseñadas bajo la regla cromática 60-30-10 y principios de usabilidad HCI.</p>
+    </div>
+
+    <section class="grid-3">
+      <!-- Perfil 1 -->
+      <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="badge badge-navy" style="margin-bottom: 0.75rem;">SEGMENTO 01</span>
+          <h3 style="color: var(--color-primary); font-size: 1.25rem; margin-bottom: 0.5rem;">Conductores Particulares</h3>
+          <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Gestiona tus vehículos, compara octanajes y tarifas por distrito, ubica estaciones cercanas y recibe recomendaciones explicables según tu motor.
+          </p>
+        </div>
+        <a href="conductor.html" class="btn btn-accent" style="width: 100%;">Ingresar como Conductor &rarr;</a>
+      </article>
+
+      <!-- Perfil 2 -->
+      <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="badge badge-navy" style="margin-bottom: 0.75rem;">SEGMENTO 02</span>
+          <h3 style="color: var(--color-primary); font-size: 1.25rem; margin-bottom: 0.5rem;">Transportistas y Flotas</h3>
+          <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Planifica corredores de carga pesada, verifica stock en tiempo real en carretera, guarda rutas frecuentes y optimiza paradas de recarga.
+          </p>
+        </div>
+        <a href="transportista.html" class="btn btn-accent" style="width: 100%;">Ingresar como Transportista &rarr;</a>
+      </article>
+
+      <!-- Perfil 3 -->
+      <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="badge badge-navy" style="margin-bottom: 0.75rem;">SEGMENTO 03</span>
+          <h3 style="color: var(--color-primary); font-size: 1.25rem; margin-bottom: 0.5rem;">Empresas y Operadores</h3>
+          <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Administra pedidos mayoristas, calcula cotizaciones por volumen, valida expedientes documentales con auditoría IA y haz seguimiento de entregas.
+          </p>
+        </div>
+        <a href="empresa.html" class="btn btn-accent" style="width: 100%;">Ingresar como Empresa B2B &rarr;</a>
+      </article>
+    </section>
+
+    <!-- Acceso Independiente a los Bocetos UX -->
+    <div id="entregable-bocetos" class="page-header" style="margin-top: 2.5rem;">
+      <h2>2. Entregable UX Independiente: Wireframes en Baja Fidelidad</h2>
+      <p>Prototipos estructurales en escala de grises previos a la aplicación de identidad visual.</p>
+    </div>
+
+    <section class="card" style="background-color: #F1F5F9;">
+      <div class="grid-3" style="margin-bottom: 0;">
+        <div class="card">
+          <strong>Wireframe 01: Conductores</strong>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0.5rem 0 1rem;">
+            Estructura esquemática de perfil, selector vehicular, catálogo y asistente.
+          </p>
+          <a href="bocetos/wireframe-conductor.html" class="btn btn-outline btn-sm">Abrir Boceto 01</a>
+        </div>
+        <div class="card">
+          <strong>Wireframe 02: Transportistas</strong>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0.5rem 0 1rem;">
+            Distribución de origen/destino, mapa de ruta, stock y recomendador.
+          </p>
+          <a href="bocetos/wireframe-transportista.html" class="btn btn-outline btn-sm">Abrir Boceto 02</a>
+        </div>
+        <div class="card">
+          <strong>Wireframe 03: Empresas</strong>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0.5rem 0 1rem;">
+            Esquema de estados de pedidos, formulario mayorista y auditor documental.
+          </p>
+          <a href="bocetos/wireframe-empresa.html" class="btn btn-outline btn-sm">Abrir Boceto 03</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PETROPERÚ Conecta — Proyecto de Diseño de Interacción Humano-Computadora (HCI) | HTML5, CSS3 &amp; JavaScript Vanilla
+  </footer>
+</body>
+</html>

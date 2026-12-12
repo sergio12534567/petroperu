@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transportistas y Flotas | PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-disclaimer">
+    PROTOTIPO ACADÉMICO HCI — Datos ficticios de demostración. Recomendador logístico simulado.
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <span>PETROPERÚ</span>
+        <span class="brand-badge">Conecta</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="conductor.html" class="nav-link">Conductores</a>
+        <a href="transportista.html" class="nav-link active">Transportistas</a>
+        <a href="empresa.html" class="nav-link">Empresas B2B</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <div class="page-header">
+      <h1>Gestión de Rutas para Transportistas</h1>
+      <p>Planifica corredores logísticos, verifica disponibilidad de Diésel DB5 S-50 y optimiza paradas.</p>
+    </div>
+
+    <!-- 1. Planificador de Origen y Destino -->
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <h2 class="card-title">1. Configurar Corredor de Transporte</h2>
+        <span class="badge badge-navy">Unidad: Tracto Semirremolque</span>
+      </div>
+
+      <form id="form-ruta-transporte" class="grid-3" style="margin-bottom: 1rem;" novalidate>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="ruta-origen" class="form-label">Ciudad / Terminal de Origen *</label>
+          <select id="ruta-origen" class="form-control">
+            <option value="Lima">Lima (Terminal Callao)</option>
+            <option value="Arequipa">Arequipa (Parque Industrial)</option>
+            <option value="Piura">Piura (Zona Logística)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="ruta-destino" class="form-label">Ciudad / Terminal de Destino *</label>
+          <select id="ruta-destino" class="form-control">
+            <option value="Trujillo">Trujillo (Corredor Norte)</option>
+            <option value="Matarani">Matarani (Puerto Sur)</option>
+            <option value="Talara">Talara (Refinería Norte)</option>
+          </select>
+        </div>
+
+        <div style="display: flex; align-items: flex-end; gap: 0.6rem;">
+          <button type="submit" class="btn btn-accent" style="flex: 1;">Calcular Ruta</button>
+          <button type="button" id="btn-guardar-ruta" class="btn btn-outline" title="Guardar en rutas frecuentes">&#9733; Guardar</button>
+        </div>
+      </form>
+
+      <!-- Rutas Frecuentes Guardadas (Reconocimiento antes que recuerdo) -->
+      <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding-top: 0.75rem; border-top: 1px solid #E2E8F0;">
+        <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary);">Rutas Frecuentes:</span>
+        <div id="contenedor-rutas-frecuentes" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- 2. Representación Visual de la Ruta (Mapa SVG Interactivo) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. Mapa Esquemático del Corredor</h2>
+          <span class="badge badge-navy" id="ruta-resumen-km">560 km • 8h 30m</span>
+        </div>
+
+        <div id="mapa-svg-container" style="background: #F1F5F9; border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem; text-align: center;">
+          <!-- SVG generado dinámicamente por transportista.js -->
+        </div>
+        <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.75rem;">
+          * El marcador naranja indica la estación recomendada por disponibilidad y patio de maniobras.
+        </p>
+      </section>
+
+      <!-- 3. Recomendador Inteligente de Estaciones -->
+      <section class="ai-panel">
+        <div class="card-header" style="border-bottom-color: rgba(242, 100, 25, 0.25);">
+          <h2 class="card-title">3. Recomendador Logístico</h2>
+          <span class="ai-badge">&#9881; IA Simulada en Ruta</span>
+        </div>
+
+        <div class="ai-explanation">
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase;">
+            Parada Óptima Sugerida:
+          </div>
+          <h3 id="ia-estacion-titulo" style="color: var(--color-primary); margin: 4px 0;">Estación Pesada Huarmey Norte (Km 295)</h3>
+          <p id="ia-estacion-motivo" style="font-size: 0.92rem;">
+            Punto medio exacto (Km 295), menor precio del corredor norte (S/ 15.82/gal) y bahía amplia para semirremolques.
+          </p>
+        </div>
+
+        <div id="estado-parada-seleccionada" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 1rem; color: var(--color-primary);">
+          Parada activa en hoja de ruta: Ninguna confirmada.
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" id="btn-aplicar-parada-ia" class="btn btn-accent">&#10003; Confirmar Parada Sugerida</button>
+          <button type="button" id="btn-modificar-ruta" class="btn btn-outline">Elegir Otra Estación</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Tabla de Disponibilidad de Stock en Estaciones de la Ruta -->
+    <section class="card" id="seccion-tabla-estaciones">
+      <div class="card-header">
+        <h2 class="card-title">4. Estaciones en Ruta y Disponibilidad de Diésel DB5 S-50</h2>
+        <span style="font-size: 0.85rem; color: var(--color-text-muted);">Telemetría de tanques actualizada</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Estación de Servicio</th>
+              <th>Ubicación</th>
+              <th>Disponibilidad Stock</th>
+              <th>Patio Pesado</th>
+              <th>Precio Diésel</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-estaciones-ruta"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PETROPERÚ Conecta — Módulo Transportistas y Flotas | Interacción Humano-Computadora (HCI)
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/transportista.js"></script>
+</body>
+</html>

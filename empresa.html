@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empresas y Operadores Logísticos | PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-disclaimer">
+    PROTOTIPO ACADÉMICO HCI — Datos comerciales ficticios. Asistente documental simulado para validación preventiva.
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <span>PETROPERÚ</span>
+        <span class="brand-badge">Conecta</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="conductor.html" class="nav-link">Conductores</a>
+        <a href="transportista.html" class="nav-link">Transportistas</a>
+        <a href="empresa.html" class="nav-link active">Empresas B2B</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <div class="page-header">
+      <h1>Panel Comercial B2B y Abastecimiento Mayorista</h1>
+      <p>Gestiona cotizaciones industriales, valida documentación regulatoria y supervisa entregas.</p>
+    </div>
+
+    <!-- KPIs de Seguimiento (Visibilidad del estado del sistema) -->
+    <section class="grid-3">
+      <div class="card" style="border-top: 4px solid var(--color-accent);">
+        <span style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600;">SOLICITUDES PENDIENTES</span>
+        <div id="kpi-pendientes" style="font-size: 2rem; font-weight: 800; color: var(--color-primary);">0</div>
+      </div>
+      <div class="card" style="border-top: 4px solid #2563EB;">
+        <span style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600;">PEDIDOS APROBADOS</span>
+        <div id="kpi-aprobados" style="font-size: 2rem; font-weight: 800; color: var(--color-primary);">1</div>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--color-success);">
+        <span style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600;">PEDIDOS ENTREGADOS</span>
+        <div id="kpi-entregados" style="font-size: 2rem; font-weight: 800; color: var(--color-primary);">2</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- 1. Formulario de Solicitud y Cotización -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Nueva Solicitud de Abastecimiento</h2>
+          <span class="badge badge-navy">RUC: 20514892310</span>
+        </div>
+
+        <form id="form-solicitud-b2b" novalidate>
+          <div class="form-group">
+            <label for="b2b-producto" class="form-label">Combustible Industrial *</label>
+            <select id="b2b-producto" class="form-control">
+              <option value="Diésel DB5 S-50 Industrial" data-precio="15.40">Diésel DB5 S-50 Industrial (S/ 15.40 / gal mayorista)</option>
+              <option value="Gasohol Premium Flota" data-precio="16.70">Gasohol Premium Flota (S/ 16.70 / gal mayorista)</option>
+              <option value="Petróleo Industrial N° 6" data-precio="12.90">Petróleo Industrial N° 6 (S/ 12.90 / gal mayorista)</option>
+            </select>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label for="b2b-volumen" class="form-label">Volumen Requerido (Galones) *</label>
+              <input type="number" id="b2b-volumen" class="form-control" placeholder="Mínimo 1,000 gal" min="1000" step="500" value="5000">
+              <span class="error-text" id="err-b2b-volumen">El pedido mayorista debe ser mínimo de 1,000 galones.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="b2b-condicion" class="form-label">Condición Comercial *</label>
+              <select id="b2b-condicion" class="form-control">
+                <option value="Contado / Transferencia">Contado / Transferencia (-2% desc.)</option>
+                <option value="Crédito 30 días">Línea de Crédito 30 días</option>
+                <option value="Crédito 45 días">Línea de Crédito 45 días</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cotizador Instantáneo -->
+          <div style="background: #F1F5F9; padding: 0.9rem 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-size: 0.82rem; color: var(--color-text-muted); display: block;">Cotización Estimada (Inc. IGV):</span>
+              <strong id="b2b-monto-cotizado" style="font-size: 1.35rem; color: var(--color-primary);">S/ 75,460.00</strong>
+            </div>
+            <button type="button" id="btn-recalcular-cotizacion" class="btn btn-outline btn-sm">Actualizar Cálculo</button>
+          </div>
+
+          <!-- Carga de Documentos -->
+          <div class="form-group">
+            <label class="form-label">Expediente Documental Obligatorio:</label>
+            <div style="border: 1.5px dashed var(--color-border); padding: 0.9rem; border-radius: 8px; background: #FAFAFA;">
+              <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.9rem; cursor: pointer;">
+                <input type="checkbox" id="doc-osinergmin" checked>
+                Registro de Hidrocarburos OSINERGMIN (DGH Vigente)
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.9rem; cursor: pointer;">
+                <input type="checkbox" id="doc-orden-compra">
+                Orden de Compra Corporativa Firmada (PDF)
+              </label>
+              <input type="file" id="doc-archivo-pdf" accept=".pdf,.jpg,.png" style="font-size: 0.85rem;">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" id="btn-auditar-ia" class="btn btn-primary">&#128269; Revisar con Asistente IA</button>
+            <button type="submit" class="btn btn-accent">Enviar Solicitud Formal</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Asistente Inteligente de Revisión Documental -->
+      <section class="ai-panel">
+        <div class="card-header" style="border-bottom-color: rgba(242, 100, 25, 0.25);">
+          <h2 class="card-title">2. Auditor Documental Preventivo</h2>
+          <span class="ai-badge">&#9881; IA Simulada B2B</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--color-text-muted);">
+          Previene rechazos administrativos verificando requisitos normativos y consistencia comercial antes de emitir la solicitud.
+        </p>
+
+        <div class="ai-explanation" id="panel-observaciones-ia">
+          <strong style="color: var(--color-primary);">Diagnóstico Preliminar:</strong>
+          <ul id="lista-observaciones-ia" style="margin-top: 8px; padding-left: 18px; font-size: 0.9rem;">
+            <li>Haz clic en <strong>"Revisar con Asistente IA"</strong> para auditar tu expediente actual.</li>
+          </ul>
+        </div>
+
+        <div id="accion-correccion-ia" style="display: none; margin-top: 1rem;">
+          <button type="button" id="btn-autocompletar-faltantes" class="btn btn-outline btn-sm">
+            &#10003; Aplicar Correcciones Sugeridas al Formulario
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Panel de Seguimiento de Pedidos -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">3. Seguimiento de Pedidos y Cotizaciones</h2>
+        <div style="display: flex; gap: 0.4rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="filtrarPedidosB2B('Todos')">Todos</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="filtrarPedidosB2B('Pendiente')">Pendientes</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="filtrarPedidosB2B('Aprobado')">Aprobados</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="filtrarPedidosB2B('Entregado')">Entregados</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Código Pedido</th>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Volumen</th>
+              <th>Condición</th>
+              <th>Monto Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-pedidos-b2b"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PETROPERÚ Conecta — Módulo Empresas y Operadores Logísticos | Interacción Humano-Computadora (HCI)
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/empresa.js"></script>
+</body>
+</html>

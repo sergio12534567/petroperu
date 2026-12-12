@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conductores Particulares | PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-disclaimer">
+    PROTOTIPO ACADÉMICO HCI — Datos ficticios de demostración. Asistente IA simulado con control total del usuario.
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <span>PETROPERÚ</span>
+        <span class="brand-badge">Conecta</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="conductor.html" class="nav-link active">Conductores</a>
+        <a href="transportista.html" class="nav-link">Transportistas</a>
+        <a href="empresa.html" class="nav-link">Empresas B2B</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <div class="page-header">
+      <h1>Portal para Conductores Particulares</h1>
+      <p>Configura tu vehículo, recibe asesoría de octanaje y compara precios en estaciones cercanas.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- 1. Gestión y Selección de Vehículo -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Mi Vehículo</h2>
+          <span class="badge badge-navy" id="vehiculo-activo-badge">Activo: Toyota Yaris</span>
+        </div>
+
+        <div class="form-group">
+          <label for="select-vehiculo" class="form-label">Seleccionar vehículo guardado (Reconocimiento antes que recuerdo):</label>
+          <select id="select-vehiculo" class="form-control"></select>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #E2E8F0; margin: 1.2rem 0;">
+        <p style="font-weight: 600; font-size: 0.9rem; color: var(--color-primary); margin-bottom: 0.75rem;">
+          + Registrar nuevo vehículo en tu perfil:
+        </p>
+
+        <form id="form-nuevo-vehiculo" novalidate>
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label for="nuevo-modelo" class="form-label">Marca y Modelo *</label>
+              <input type="text" id="nuevo-modelo" class="form-control" placeholder="Ej. Mazda CX-5">
+              <span class="error-text" id="err-modelo">Ingresa la marca y modelo del vehículo.</span>
+            </div>
+            <div class="form-group">
+              <label for="nuevo-anio" class="form-label">Año *</label>
+              <input type="number" id="nuevo-anio" class="form-control" placeholder="Ej. 2023" min="1990" max="2026">
+              <span class="error-text" id="err-anio">Ingresa un año válido (1990-2026).</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="nuevo-motor" class="form-label">Especificación de Motor *</label>
+            <select id="nuevo-motor" class="form-control">
+              <option value="">-- Seleccionar tecnología de motor --</option>
+              <option value="gasolina_estandar">Gasolina Estándar (Inyección Multipunto)</option>
+              <option value="gasolina_turbo">Gasolina Turbo / Inyección Directa (GDI)</option>
+              <option value="diesel_ligero">Diésel Ligero (SUV / Pick-up)</option>
+            </select>
+            <span class="error-text" id="err-motor">Selecciona el tipo de motor.</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar Vehículo y Analizar</button>
+        </form>
+      </section>
+
+      <!-- 2. Asistente Virtual Simulado con IA -->
+      <section class="ai-panel">
+        <div class="card-header" style="border-bottom-color: rgba(242, 100, 25, 0.25);">
+          <h2 class="card-title">2. Asistente de Combustible</h2>
+          <span class="ai-badge">&#9881; IA Simulada (Explicable)</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--color-text-muted);">
+          Análisis basado en el perfil técnico de: <strong id="ai-vehiculo-nombre" style="color: var(--color-primary);">Toyota Yaris (2021)</strong>
+        </p>
+
+        <div class="ai-explanation">
+          <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--color-accent); font-weight: 700; margin-bottom: 4px;">
+            Recomendación del Sistema:
+          </div>
+          <h3 id="ai-combustible-sugerido" style="color: var(--color-primary); margin-bottom: 6px;">Gasohol Regular (90 Octanos)</h3>
+          <p id="ai-motivo-texto" style="font-size: 0.92rem; color: var(--color-text-main);">
+            Tu motor atmosférico de compresión estándar opera eficientemente con 90 octanos, evitando gastos innecesarios sin comprometer la vida útil del motor.
+          </p>
+        </div>
+
+        <div id="ai-estado-decision" style="margin-bottom: 1rem; font-size: 0.88rem; font-weight: 600;">
+          Estado: Esperando decisión del conductor.
+        </div>
+
+        <!-- Control y libertad del usuario (HCI) -->
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" id="btn-ai-aceptar" class="btn btn-accent">&#10003; Aceptar Recomendación</button>
+          <button type="button" id="btn-ai-rechazar" class="btn btn-outline">&#10005; Rechazar y Elegir Manualmente</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Comparador de Combustibles -->
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <h2 class="card-title">3. Catálogo de Combustibles y Comparativa Técnica</h2>
+        <span style="font-size: 0.85rem; color: var(--color-text-muted);">Selecciona un producto para filtrar precios en estaciones</span>
+      </div>
+      <div class="grid-3" id="grid-combustibles" style="margin-bottom: 0;"></div>
+    </section>
+
+    <!-- 4. Búsqueda de Estaciones Cercanas -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">4. Buscador de Estaciones Cercanas</h2>
+        <span class="badge badge-success" id="filtro-combustible-activo">Mostrando tarifas: Gasohol Regular</span>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+        <input type="text" id="input-buscar-distrito" class="form-control" style="max-width: 420px;" placeholder="Filtrar por distrito (ej. San Isidro, Callao, Los Olivos)...">
+        <button type="button" id="btn-buscar-estacion" class="btn btn-primary">Buscar Estación</button>
+        <button type="button" id="btn-limpiar-busqueda" class="btn btn-outline">Ver Todas</button>
+      </div>
+
+      <div class="grid-2" id="lista-estaciones-urbanas" style="margin-bottom: 0;"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PETROPERÚ Conecta — Módulo Conductores Particulares | Interacción Humano-Computadora (HCI)
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/conductor.js"></script>
+</body>
+</html>
